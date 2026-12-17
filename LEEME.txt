@@ -37,7 +37,7 @@ Piezas STL, unidades mm:
    y posiciones aproximadas de 46 mm para dos celdas.
 02_columna_x4: cuatro columnas redondeadas de 28 x 28 x 176 mm.
 03_puente: travesano superior con aberturas y guia de la cremallera.
-04_soporte_servos: soporte preliminar de pared de 6 mm con nervios y cuatro
+04_soporte_servos: soporte preliminar de pared de 8 mm con nervios y cuatro
    anclajes al puente de 12 mm de espesor local para dos servos verticales.
 05_plataforma_celdas: placa movil de 140 x 110 mm.
 06_centrador: aro con abertura para el mango y tres agujeros radiales M3
@@ -112,7 +112,10 @@ del adaptador se muestreo cada 1 mm. No se comprobo el paso de conectores
 ni el ensamble fisico completo; las piezas reales pueden no coincidir.
 
 SOPORTE DE SERVOS
-La placa vertical tiene 6 mm de espesor. La brida original de 6 mm tenia
+La placa vertical original tenia 6 mm; ahora tiene 8 mm y, junto a las
+tuercas de los servos, quedan unos 5,2 mm nominales de material. Las
+envolventes de los motores se desplazaron 2 mm hacia atras y siguen siendo
+aproximadas. La brida original de 6 mm tenia
 aproximadamente 3,2 mm de material entre el alojamiento de tuerca y el
 puente. Ahora cuenta con cuatro anclajes locales de 12 mm: quedan unos
 9,2 mm nominales entre el alojamiento de tuerca y el puente, y se anaden

@@ -138,7 +138,7 @@ def bridge():
 
 def bracket():
     # Local z=0 corresponds to z=150 in the assembly.
-    solid = box((116, 6, 64), (0, 11, 28))
+    solid = box((116, 8, 64), (0, 12, 28))
     solid += box((116, 30, 6), (0, 23, 57))
     for x in (-50, 50):
         solid += box((16, 28, 12), (x, 32, 54))
@@ -439,12 +439,12 @@ def rack_cover():
 
 
 def servo_reference(x):
-    solid = box((20, 40, 40), (x, 34, 176))
-    solid += box((20, 2, 54), (x, 15, 176))
-    solid += cylinder(3, 7, (x, 10.5, 185), "y")
+    solid = box((20, 40, 40), (x, 36, 176))
+    solid += box((20, 2, 54), (x, 17, 176))
+    solid += cylinder(3, 9, (x, 11.5, 185), "y")
     for dx in (-5, 5):
         for z in (152, 200):
-            solid -= cylinder(1.7, 4, (x + dx, 15, z), "y")
+            solid -= cylinder(1.7, 4, (x + dx, 17, z), "y")
     return solid
 
 

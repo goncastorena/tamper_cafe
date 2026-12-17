@@ -147,22 +147,22 @@ def main():
         no_intersection(cover, motor, f"vertical motor/cover {x}")
         no_intersection(bracket, motor, f"vertical motor/bracket {x}")
         for z in (157, 195):
-            probe = g.box((21, 6, 2.8), (x, 11, z))
+            probe = g.box((21, 8, 2.8), (x, 12, z))
             if (probe - bracket).volume() > 0.01:
                 raise AssertionError(f"servo bracket ligament missing at {x},{z}")
         for dx in (-5, 5):
             for z in (152, 200):
-                screw = g.cylinder(1.5, 12, (x + dx, 11, z), "y")
+                screw = g.cylinder(1.5, 14, (x + dx, 12, z), "y")
                 no_intersection(bracket, screw, f"vertical servo mounting/bracket {x},{dx},{z}")
                 no_intersection(motor, screw, f"vertical servo mounting/flange {x},{dx},{z}")
                 no_intersection(bracket, m3_nut((x + dx, 9.4, z), "y"), f"vertical servo M3 nut {x},{dx},{z}")
                 for y in (5, 6, 7, 8, 9, 9.4):
                     no_intersection(bracket, m3_nut((x + dx, y, z), "y"),
                                     f"vertical servo M3 nut insertion {x},{dx},{z},{y}")
-                head = g.cylinder(2.75, 2, (x + dx, 17, z), "y")
+                head = g.cylinder(2.75, 2, (x + dx, 19, z), "y")
                 no_intersection(head, motor, f"vertical servo screw head/motor {x},{dx},{z}")
                 no_intersection(head, bracket, f"vertical servo screw head/bracket {x},{dx},{z}")
-                tool = g.cylinder(2.5, 42, (x + dx, 40, z), "y")
+                tool = g.cylinder(2.5, 40, (x + dx, 40, z), "y")
                 no_intersection(tool, motor, f"vertical servo tool/motor {x},{dx},{z}")
         probe = g.cylinder(2.5, 32, (x, 67, 185), "y")
         no_intersection(cover, probe, f"motor cable/box {x}")
@@ -296,7 +296,7 @@ def main():
             segment = cable_segment(a, b)
             for shape, label in ((base, "base"), (wall, "wall"), (bridge, "bridge"), (case, "case"), (platform, "platform")):
                 no_intersection(segment, shape, f"cell cable route/{label} {sign}: {a} -> {b}")
-        route = [(sign * 31, 54, 185), (sign * 31, 80, 185),
+        route = [(sign * 31, 56, 185), (sign * 31, 80, 185),
                  (sign * 31, 80, 202), (sign * 40, 82, 206), (sign * 40, 82, 226)]
         for a, b in zip(route, route[1:]):
             segment = cable_segment(a, b)
@@ -326,7 +326,7 @@ def main():
             no_intersection(gear, g.servo_reference(x), f"pinion/vertical motor at {travel} mm")
             for dx in (-5, 5):
                 for z in (152, 200):
-                    head = g.cylinder(2.75, 2, (x + dx, 17, z), "y")
+                    head = g.cylinder(2.75, 2, (x + dx, 19, z), "y")
                     no_intersection(gear, head, f"pinion/servo screw at {travel} mm")
             bearing = g.cylinder(11, 7, (x, -17.5, 185), "y")
             bearing -= g.cylinder(4, 9, (x, -17.5, 185), "y")

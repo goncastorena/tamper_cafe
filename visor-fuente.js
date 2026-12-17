@@ -369,7 +369,7 @@ function addFasteners(root) {
   }
   for (const x of [-31, 31]) {
     for (const dx of [-5, 5]) {
-      for (const z of [152, 200]) add('tornillos_servos', [x + dx, 17, z], [0, -1, 0], 9, explodedOffsets[`servo_referencia_${x}`]);
+      for (const z of [152, 200]) add('tornillos_servos', [x + dx, 19, z], [0, -1, 0], 11, explodedOffsets[`servo_referencia_${x}`]);
     }
   }
   for (const x of [-50, 50]) {
