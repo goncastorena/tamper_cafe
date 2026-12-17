@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Tamper 54 · Guía de ensamble</title>
+  <link rel="stylesheet" href="visor.css?v=6">
+  <script defer src="visor.js?v=6"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Tamper 54, inicio">
+        <span class="brand-icon" aria-hidden="true"><span></span></span>
+        <span>TAMPER<span class="brand-number">54</span><small>ESTUDIO DE DISEÑO</small></span>
+      </a>
+      <span class="project-label"><span></span> PROTOTIPO CONCEPTUAL</span>
+    </header>
+
+    <main id="inicio">
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span>01</span> GUÍA INTERACTIVA DE ENSAMBLE</div>
+          <h1>De piezas a <em>prototipo.</em></h1>
+          <p>Explora el montaje, los materiales y la propuesta eléctrica de tu tamper automático.</p>
+          <nav class="section-nav" aria-label="Secciones del proyecto"><a href="#materiales">Materiales ↓</a><a href="#conexion">Conexión eléctrica ↓</a></nav>
+        </div>
+        <div class="intro-note">
+          <span class="intro-note-icon" aria-hidden="true">✳</span>
+          <span>DISEÑADO PARA<br><strong>Portafiltro de 54 mm</strong></span>
+        </div>
+      </section>
+
+      <div class="safety"><span aria-hidden="true">!</span><p><strong>Modelo preliminar, no funcional.</strong> La fuerza, los encajes y las protecciones aún no están validados. No accionar los motores ni usar con café.</p></div>
+
+      <section class="downloads" aria-label="Descargas del prototipo">
+        <div><strong>Archivos del proyecto</strong><p>Para revisar, editar y preparar el prototipo.</p></div>
+        <div class="download-actions">
+          <a href="prototipo-stl.zip" download>↓ Descargar STL</a>
+          <a href="cad-step.zip" download>↓ Descargar CAD STEP</a>
+          <a href="arduino-diagnostico.zip" download>↓ Descargar Arduino</a>
+        </div>
+        <p>STEP facetado desde STL: importable en Creo, sin historial paramétrico. Arduino: diagnóstico, sin movimiento de servos.</p>
+      </section>
+
+      <section class="workbench" aria-label="Guía de ensamble tridimensional">
+        <div class="viewer-column">
+          <div class="viewer" id="viewer">
+            <div class="viewer-top"><span><i></i> VISTA 3D INTERACTIVA</span><div class="viewer-actions"><button id="toggle-exploded" type="button" aria-pressed="false">⊞ Vista explotada</button><button id="toggle-interior" type="button" aria-pressed="false">◫ Ver interior</button><button id="reset-camera" type="button" aria-label="Restablecer vista">↗ <span>Restablecer vista</span></button></div></div>
+            <div id="canvas-container" class="canvas-container" aria-label="Modelo tridimensional del prototipo"></div>
+            <div id="viewer-status" class="viewer-status" role="status">Preparando el modelo 3D…</div>
+            <div class="viewer-bottom"><span><b>↻</b> Arrastra para girar</span><span><b>⊕</b> Pellizca o usa la rueda para acercar</span></div>
+          </div>
+
+          <div class="player">
+            <button type="button" class="round-button" id="previous" aria-label="Paso anterior">←</button>
+            <button type="button" class="play-button" id="play" aria-pressed="false"><span class="play-symbol" aria-hidden="true">▶</span><span id="play-label">Reproducir montaje</span></button>
+            <button type="button" class="round-button" id="next" aria-label="Paso siguiente">→</button>
+            <div class="player-progress">
+              <div><span>PROGRESO DEL ENSAMBLE</span><strong id="step-counter">01 / --</strong></div>
+              <input type="range" id="progress" min="0" max="0" step="1" value="0" aria-label="Seleccionar paso del ensamble">
+            </div>
+          </div>
+          <p class="viewer-caption"><span aria-hidden="true">✳</span> Usa «Vista explotada» para separar las piezas o «Ver interior» para ocultar cubiertas. Los tornillos son referencias preliminares.</p>
+          <button type="button" class="motion-button" id="simulate-piston">▶ Ver descenso del pistón</button>
+          <p class="viewer-caption">Movimiento ilustrativo, sin simulación de engranes, café ni fuerzas.</p>
+        </div>
+
+        <aside class="guide">
+          <div class="guide-header"><span>EL ENSAMBLE</span><span id="step-count">-- PASOS</span></div>
+          <div class="step-heading">
+            <span class="step-number" id="step-number">01</span>
+            <div><span>ETAPA ACTUAL</span><h2 id="step-title">La base</h2></div>
+          </div>
+          <p class="step-description" id="step-description">La estructura comienza con una base rígida. Los dos alojamientos circulares son posiciones estimadas para las celdas.</p>
+          <div class="detail-note" id="step-note"><span>↳</span><p>Los apoyos definitivos requieren comprobar las medidas reales.</p></div>
+          <div class="steps-heading"><span>SECUENCIA DE MONTAJE</span><span>SELECCIONA UN PASO</span></div>
+          <ol class="step-list" id="step-list"></ol>
+        </aside>
+      </section>
+
+      <section class="info-row">
+        <div><span>01 / MOVIMIENTO</span><strong>70 mm <small>teóricos</small></strong><p>Recorrido geométrico aproximado del pistón.</p></div>
+        <div><span>02 / ACCIONAMIENTO</span><strong>2 servos <small>de 270°</small></strong><p>Representados con volúmenes de referencia.</p></div>
+        <div><span>03 / MEDICIÓN</span><strong>2 celdas <small>+ HX711</small></strong><p>El soporte y la lectura necesitan calibración.</p></div>
+      </section>
+
+      <section class="project-section" id="materiales" aria-labelledby="materiales-title">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span>02</span> LISTA PRELIMINAR</div><h2 id="materiales-title">Lo que vamos a <em>necesitar.</em></h2></div>
+          <p>Cantidades orientativas para el modelo actual. Comprueba los encajes y longitudes antes de comprar o montar.</p>
+        </div>
+        <div class="materials-grid">
+          <article class="material-card">
+            <span class="card-number">01 / MECÁNICA</span><h3>Estructura y transmisión</h3>
+            <ul class="material-list">
+              <li><span>Juego de piezas impresas</span><strong>21 archivos*</strong></li>
+              <li><span>Rodamientos 608ZZ · 8 × 22 × 7 mm</span><strong>2</strong></li>
+              <li><span>Servomotores DS3225MG</span><strong>2</strong></li>
+              <li><span>Guías de plataforma impresas</span><strong>4*</strong></li>
+              <li><span>Superficie de acero apta para alimentos</span><strong>Por diseñar</strong></li>
+            </ul>
+            <p class="fine-print">* Imprimir cuatro columnas y cuatro guías; los demás archivos, una vez cada uno. El deslizamiento de las guías, los ejes y la fijación de la cara de acero requieren validación.</p>
+          </article>
+          <article class="material-card">
+            <span class="card-number">02 / ELECTRÓNICA</span><h3>Control y medición</h3>
+            <ul class="material-list">
+              <li><span>NodeMCU ESP8266</span><strong>1</strong></li>
+              <li><span>OLED I²C con cuatro botones</span><strong>1</strong></li>
+              <li><span>Celdas de tres cables</span><strong>2</strong></li>
+              <li><span>Módulo HX711</span><strong>1</strong></li>
+              <li><span>Expansor I²C PCF8574, propuesto</span><strong>1</strong></li>
+              <li><span>Fuente regulada servos · referencia 6 V CC</span><strong>8 A mínimo*</strong></li>
+              <li><span>Alimentador USB NodeMCU · referencia 5 V</span><strong>1 A</strong></li>
+              <li><span>Fusible, corte y cableado</span><strong>Por diseñar</strong></li>
+            </ul>
+            <p class="fine-print">* Propuesta inicial, condicionada a confirmar la ficha de tus dos servos. Añadir parada de emergencia independiente y protecciones antes de cualquier uso.</p>
+          </article>
+          <article class="material-card">
+            <span class="card-number">03 / FIJACIONES</span><h3>Tornillería M3</h3>
+            <ul class="material-list">
+              <li><span>Columnas y pared a la base</span><strong>18</strong></li>
+              <li><span>Soporte de servos y motores</span><strong>12</strong></li>
+              <li><span>Pistón, cubierta y rodamientos</span><strong>6</strong></li>
+              <li><span>Plataforma y centrador ajustable</span><strong>7</strong></li>
+              <li><span>Guías impresas de plataforma</span><strong>4</strong></li>
+              <li><span>Caja superior, pantalla y bandeja</span><strong>14</strong></li>
+              <li><span>Tapa posterior y cubierta de cremallera</span><strong>6</strong></li>
+            </ul>
+            <p class="fine-print">67 posiciones M3 orientativas, más tuercas y arandelas según montaje; no incluye fijación definitiva de los brazos. Los agujeros de los servos son provisionales y deben medirse. Cada guía usa un M3 de aproximadamente 17 mm; el soporte de servos usa 4 de aproximadamente 24 mm; el pistón usa 2 de aproximadamente 25 mm; la cubierta de servos y soporte de rodamientos comparten 4 de aproximadamente 45 mm; la cubierta de cremallera usa 2 de aproximadamente 105 mm. Verificar todas las longitudes y el acceso físicamente.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="project-section electrical" id="conexion" aria-labelledby="conexion-title">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span>03</span> ARQUITECTURA PROPUESTA</div><h2 id="conexion-title">Conexión <em>eléctrica.</em></h2></div>
+          <p>Propuesta para NodeMCU ESP8266; no es un plano listo para energizar. Las señales, alimentación y protecciones requieren verificación.</p>
+        </div>
+        <div class="electrical-layout">
+          <div class="wiring-card">
+            <div class="diagram-heading"><strong>Pines y señales propuestas</strong><span>LÓGICA · 3,3 V</span></div>
+            <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagrama desplazable de conexiones">
+            <svg class="wiring-diagram" viewBox="0 0 1000 570" role="img" aria-labelledby="wiring-title wiring-desc">
+              <title id="wiring-title">Conexiones propuestas del NodeMCU ESP8266</title>
+              <desc id="wiring-desc">Mapa esquemático de señales: D1 y D2 comparten I2C con OLED y PCF8574; D5 y D6 van al HX711; D7 y D0 controlan servos separados. La alimentación se detalla debajo y no está dibujada en este mapa.</desc>
+              <path class="wire" d="M250 85 H290 V185 H350 M290 185 V460 H250"/>
+              <path class="wire wire-alt" d="M250 115 H275 V215 H350 M275 215 V490 H250"/>
+              <path class="wire" d="M250 285 H315 V275 H350 M250 320 H300 V305 H350"/>
+              <path class="wire" d="M610 365 H665 V170 H720 M610 400 H680 V265 H720"/>
+              <circle cx="290" cy="185" r="4" fill="#ba805b"/>
+              <circle cx="275" cy="215" r="4" fill="#537b98"/>
+              <rect class="diagram-box main-box" x="350" y="70" width="260" height="425" rx="20"/>
+              <rect x="425" y="82" width="110" height="26" rx="5" fill="#b9cbbf"/>
+              <text class="diagram-kicker" x="373" y="137">PLACA DE DESARROLLO</text>
+              <text class="diagram-title" x="373" y="163">NodeMCU ESP8266</text>
+              <text class="diagram-copy" x="365" y="190">D1 · GPIO5 / SCL</text>
+              <text class="diagram-copy" x="365" y="220">D2 · GPIO4 / SDA</text>
+              <text class="diagram-copy" x="365" y="280">D5 · GPIO14 / SCK</text>
+              <text class="diagram-copy" x="365" y="310">D6 · GPIO12 / DT</text>
+              <text class="diagram-copy" x="422" y="370">D7 · GPIO13</text>
+              <text class="diagram-copy" x="422" y="405">D0 · GPIO16</text>
+              <text class="diagram-small" x="372" y="461">USB 5 V · 3V3 · GND</text>
+              <rect class="diagram-box" x="20" y="30" width="230" height="110" rx="12"/>
+              <text class="diagram-title" x="38" y="57">OLED I²C</text>
+              <text class="diagram-copy" x="175" y="90">SCL</text><text class="diagram-copy" x="175" y="120">SDA</text>
+              <text class="diagram-small" x="38" y="123">VCC y GND: ver abajo</text>
+              <rect class="diagram-box" x="20" y="235" width="230" height="125" rx="12"/>
+              <text class="diagram-title" x="38" y="262">HX711</text>
+              <text class="diagram-copy" x="175" y="290">SCK</text><text class="diagram-copy" x="175" y="325">DT</text>
+              <text class="diagram-small" x="38" y="348">Celdas: identificar puente</text>
+              <rect class="diagram-box" x="20" y="415" width="230" height="110" rx="12"/>
+              <text class="diagram-title" x="38" y="443">PCF8574 propuesto</text>
+              <text class="diagram-copy" x="175" y="465">SCL</text><text class="diagram-copy" x="175" y="495">SDA</text>
+              <text class="diagram-small" x="38" y="510">K1–K4: verificar circuito</text>
+              <rect class="diagram-box" x="720" y="120" width="250" height="90" rx="12"/>
+              <text class="diagram-title" x="740" y="150">Servo 1</text>
+              <text class="diagram-copy" x="740" y="175">Señal PWM</text>
+              <text class="diagram-small" x="740" y="195">+6 V y GND: fuente externa</text>
+              <rect class="diagram-box" x="720" y="215" width="250" height="90" rx="12"/>
+              <text class="diagram-title" x="740" y="245">Servo 2</text>
+              <text class="diagram-copy" x="740" y="270">Señal PWM</text>
+              <text class="diagram-small" x="740" y="290">+6 V y GND: fuente externa</text>
+              <text class="diagram-small" x="350" y="535">Los puntos indican unión del bus I²C.</text>
+            </svg>
+            </div>
+            <p class="diagram-scroll-hint">Desliza el diagrama horizontalmente para verlo completo.</p>
+            <p class="fine-print">Mapa lógico, no posición física de los pines: comprueba las etiquetas de tu placa. Las líneas muestran señales; la alimentación y la tierra común se explican debajo. La interfaz de botones debe comprobarse.</p>
+          </div>
+          <aside class="electrical-note">
+            <span>ANTES DE CONECTAR</span>
+            <h3>Primero, confirmar.</h3>
+            <ol>
+              <li>Modelo y tensión de la OLED, sus pull-ups y si K1–K4 son interruptores pasivos o salidas activas.</li>
+              <li>Identidad y resistencias de los tres cables de cada celda; los colores no son universales.</li>
+              <li>Tensión, corriente de bloqueo, lógica de control y pinout de cada servo y de la fuente real.</li>
+              <li>Protecciones, topes, aislamiento y parada independiente; el software y el HX711 no bastan.</li>
+            </ol>
+          </aside>
+        </div>
+        <div class="connection-details">
+          <article><h3>01 · Señales propuestas</h3><p>OLED y PCF8574 comparten <strong>D1 / GPIO5 = SCL</strong> y <strong>D2 / GPIO4 = SDA</strong>. HX711: <strong>D5 / GPIO14 = SCK</strong> y <strong>D6 / GPIO12 = DT</strong>. Servos: señales separadas <strong>D7 / GPIO13</strong> y <strong>D0 / GPIO16</strong>, sujetas a validar biblioteca, arranque y temporización. No hay firmware todavía.</p></article>
+          <article>
+            <h3>02 · Alimentación propuesta</h3>
+            <p>Como punto de partida, usa una <strong>fuente CC regulada de 6 V y al menos 8 A continuos (48 W)</strong> para ambos servos, únicamente tras confirmar las especificaciones de tus unidades. Una <a href="https://uelectronics.com/wp-content/uploads/2025/12/Datasheet-DS3225-25Kg.pdf">ficha de referencia DS3225</a> indica 4,8–6,8 V y 2,3 A de bloqueo por servo a 6,8 V: dos podrían sumar 4,6 A. Los 8 A dan margen orientativo, no garantizan compatibilidad ni seguridad. El bloqueo no es un régimen de trabajo.</p>
+            <pre class="power-map">Fuente regulada 6 V CC / ≥8 A
+  + ── protección y corte* ─┬─ positivo servo 1
+                            └─ positivo servo 2
+  − ────────────────┬───────── negativo servo 1
+                    ├───────── negativo servo 2
+                    └───────── GND NodeMCU
+USB 5 V / 1 A ──────────────── USB NodeMCU
+NodeMCU 3V3 ──────────────── VCC módulos**
+NodeMCU GND ──────────────── GND módulos**</pre>
+            <p>* Fusible, cableado y corte de emergencia se deben diseñar para la instalación real. ** Solo si OLED, HX711 y PCF8574 admiten 3,3 V y el regulador soporta la carga. No unir +6 V con USB, 3V3, VIN ni GPIO; comparte únicamente GND. No alimentar servos desde el NodeMCU. Usar fuentes certificadas; no se muestra cableado de red.</p>
+          </article>
+          <article><h3>03 · Pantalla y botones</h3><p>Usar lógica de <strong>3,3 V</strong>: verificar que la OLED y el HX711 funcionen a esa tensión y que sus salidas y pull-ups no lleven 5 V al ESP8266. El expansor propuesto comparte I²C a 3,3 V, pero su soporte físico aún no está modelado. Conectar K1–K4 a P0–P3 solo después de comprobar su circuito y niveles; no asumir que son contactos a tierra.</p></article>
+          <article><h3>04 · Celdas y calibración</h3><p>Dos celdas de tres cables pueden formar un puente completo <em>si son compatibles</em>, pero sus conexiones a E+, E−, A+ y A− dependen de sus resistencias y configuración. No unirlas por color ni conectarlas aún: faltan identificación, montaje correcto y calibración con cargas conocidas.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>TAMPER 54 <span class="footer-divider">/</span> UN PROYECTO EN CONSTRUCCIÓN</span><a href="LEEME.txt">LEER NOTAS DEL PROTOTIPO ↗</a></footer>
+  </div>
+</body>
+</html>

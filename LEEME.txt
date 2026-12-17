@@ -1,0 +1,198 @@
+TAMPER AUTOMATICO: MAQUETA MECANICA PRELIMINAR
+
+VISOR INTERACTIVO
+Abrir index.html en un navegador moderno. El visor funciona sin internet;
+permite girar el modelo, reproducir los pasos, usar "Vista explotada" y
+ocultar cubiertas con "Ver interior". Los tornillos animados son referencias, no representan
+todas las fijaciones ni sus longitudes definitivas. La pagina incluye una
+lista preliminar de materiales y una propuesta electrica por bloques.
+La pantalla, el controlador, el HX711, las celdas, los servos y el portafiltro son
+representaciones aproximadas. El montaje mostrado no es una simulacion
+fisica y no valida su funcionamiento ni su seguridad.
+
+Para modificar el visor: instalar Node.js y ejecutar npm install y
+npm run build. El archivo visor.js generado incluye Three.js y el modelo 3D.
+Tras regenerar el modelo 3D con generar.py, ejecutar npm run build otra vez
+para actualizar el modelo incluido en el visor. La licencia de Three.js se
+encuentra en THREE-LICENSE.txt.
+
+NO ES UNA MAQUINA FUNCIONAL NI UN DISENO VALIDADO PARA APLICAR FUERZA.
+NO instalar motores ni compactar cafe con estas piezas. Faltan, entre otros,
+la verificacion del engrane y montaje del brazo de cada servo, los topes
+fisicos, las protecciones, la parada de emergencia, la electronica, el
+firmware y la verificacion de las celdas.
+
+Las dimensiones de las fotos son aproximadas. El prototipo se proporciona
+para inspeccionar geometria y comprobar encajes manualmente, sin energia.
+Los servos verticales usan envolventes de referencia de 20 x 40 x 40 mm,
+orejas supuestas y ejes aproximados; sus distancias y taladros NO se han
+medido en las unidades reales. Su montaje y acoplamiento deben comprobarse.
+Las piezas, su resistencia, el recorrido de 70 mm y el objetivo de 20 kgf
+NO se han validado fisicamente. Las placas de los sensores no deben quedar
+aprisionadas ni puentearse con otros apoyos: sus superficies de carga y su
+conexion deben comprobarse en el montaje real.
+
+Piezas STL, unidades mm:
+01_base: base de 170 x 200 x 34 mm con alojamiento para la plataforma
+   y posiciones aproximadas de 46 mm para dos celdas.
+02_columna_x4: cuatro columnas redondeadas de 28 x 28 x 176 mm.
+03_puente: travesano superior con aberturas y guia de la cremallera.
+04_soporte_servos: soporte preliminar de pared de 6 mm con nervios y cuatro
+   anclajes al puente de 12 mm de espesor local para dos servos verticales.
+05_plataforma_celdas: placa movil de 140 x 110 mm.
+06_centrador: aro con abertura para el mango y tres agujeros radiales M3
+   para tornillos ajustables de centrado. Diametro interior 78 mm estimado.
+07_pinon_izquierdo y 07_pinon_derecho: pinones distintos de modulo
+   nominal 1, 30 dientes y helices opuestas de 15 grados. No intercambiarlos.
+   Sus ejes impresos de diametro nominal 7,8 mm son solo una prueba de encaje.
+08_cremallera: cremallera helicoidal aproximada de doble cara, modulo nominal
+   1 y 16 mm de espesor. Los pinones tienen 8 mm de ancho dentado.
+09_adaptador_piston: pieza de prueba de 53,3 mm de diametro nominal con
+   dos tornillos M3 horizontales y tuercas en el lado posterior.
+10_bandeja_electronica: bandeja para NodeMCU y HX711 en la parte superior.
+11_carcasa_superior y 12_tapa_superior: caja superior y tapa de
+   170 x 190 mm, a ras del puente y del borde trasero de la base. La caja
+   tiene esquinas interiores redondeadas y pared nominal de 3 mm.
+13_panel_frontal: marco orientativo para la pantalla y cuatro botones,
+   situado en el frente de la caja superior.
+14_caja_servomotores: cubierta abierta por detras y por arriba, con apertura
+   inferior para el piston y cuatro agujeros de fijacion en el frente.
+15_cubierta_cremallera: proteccion de la barra, parcialmente integrada en
+   la caja superior.
+16_pared_posterior y 17_tapa_pared: pared con canal de 22 mm de profundidad,
+   con salientes locales para montar la caja, y tapa desmontable.
+18_apoyo_rodamientos y 19_retencion_rodamientos: soporte delantero y placa
+   de retencion para dos rodamientos 608ZZ de 8 x 22 x 7 mm (no incluidos).
+20_guia_plataforma_x4: cuatro guias impresas de 5,8 mm de diametro, con
+   pie de 10 mm y tuerca M3, fijadas por debajo de la base.
+
+Imprimir cuatro columnas y cuatro guias; las demas piezas, una de cada.
+Cada guia se fija con un tornillo M3 de aproximadamente 17 mm desde un
+alojamiento en la parte inferior y una tuerca introducida por el lateral
+de su pie antes de colocarla. La longitud final, la tolerancia de impresion
+y el deslizamiento libre deben comprobarse fisicamente.
+
+Las uniones impresas tienen pasos nominales para tornillos M3 y varios
+alojamientos para tuercas M3; algunos requieren acceso por ranuras laterales.
+Las ranuras de las tuercas de las cuatro columnas apuntan hacia atras.
+Medir los tornillos y tuercas reales y verificar montaje y accesibilidad:
+no se han probado fisicamente. En la cubierta de cremallera los agujeros son
+pasantes a lo largo de 90 mm y necesitaran tornillos o varillas M3 largos,
+aproximadamente de 105 mm, cuya longitud final hay que comprobar en montaje.
+Las guias impresas, los ejes de 8 mm y los pasos de cables no son tornillos M3.
+
+conjunto_referencia.glb: vista conceptual del montaje, NO imprimir.
+Las formas negras representan envolventes aproximadas de sensores y servos;
+el cilindro plateado y el mango marron representan el portafiltro. No son
+modelos de los componentes reales. La electronica va en la caja superior y
+la pantalla, simulada en el visor interactivo, va en su frente.
+El modelo no representa cables ni todos los componentes. Los tornillos
+agregados en el visor son referencias visuales preliminares.
+
+Las comprobaciones geometricas incluyen continuidad de las piezas
+estructurales y una franja de 2,8 mm en las esquinas de base, puente, caja
+superior y tapa. No son un analisis de resistencia, rigidez o seguridad,
+ni garantizan el grosor impreso o la ausencia de defectos fisicos.
+
+MONTAJE DE LA CUBIERTA DE SERVOS
+Con la maquina desenergizada y sin el piston ni el portafiltro, colocar las
+cuatro tuercas en el soporte de servos y presentar el apoyo y la placa de
+rodamientos. Subir la cubierta desde abajo, 80 mm, alrededor del mecanismo
+y la cremallera. Sujetar las piezas mientras se insertan desde el frente
+cuatro tornillos M3 de aproximadamente 45 mm que atraviesan la cubierta,
+la placa y el apoyo hasta las tuercas del soporte. Despues introducir el
+adaptador del piston desde abajo, colocar sus dos tornillos y, al final,
+montar la tapa de la pared posterior. La parte posterior abierta deja paso
+a los cables, pero NO constituye una proteccion completa de atrapamiento.
+
+Se comprobo por geometria un barrido vertical conservador de 80 mm de la
+cubierta sin el piston ni portafiltro, el espacio para cabeza de 5,6 mm,
+el acceso de tornillos y la insercion lateral de las tuercas. La entrada
+del adaptador se muestreo cada 1 mm. No se comprobo el paso de conectores
+ni el ensamble fisico completo; las piezas reales pueden no coincidir.
+
+SOPORTE DE SERVOS
+La placa vertical tiene 6 mm de espesor. La brida original de 6 mm tenia
+aproximadamente 3,2 mm de material entre el alojamiento de tuerca y el
+puente. Ahora cuenta con cuatro anclajes locales de 12 mm: quedan unos
+9,2 mm nominales entre el alojamiento de tuerca y el puente, y se anaden
+nervios laterales. Insertar las tuercas desde atras antes de montar la
+carcasa superior. Los cuatro tornillos desde arriba son aproximadamente
+M3 x 24 mm; comprobar longitud, arandelas y apriete real.
+Las aberturas del soporte dejan tambien una franja comprobada de 2,8 mm
+junto a las tuercas de los servos. La comprobacion es geometrica,
+no una prueba de resistencia: las orejas y tornillos de los servos son
+aproximados y deben medirse. Tornillos, capas impresas, soporte, ejes,
+anclaje al puente y rodamientos no estan dimensionados ni probados para
+la fuerza real. No se puede garantizar que no se rompan.
+Como referencia, 24,5 kgf-cm de par de bloqueo equivalen a unos 2,40 N-m;
+en un pinon de radio primitivo 15 mm equivaldrian idealmente a unos 160 N
+tangenciales por servo, sin perdidas. Es una condicion de bloqueo, NO una
+carga de trabajo admisible. El engrane helicoidal tambien introduce empuje
+axial. Hace falta medir los servos reales y disenar y ensayar el sistema
+completo, con material, orientacion de impresion, tornillos y cargas reales.
+
+ARCHIVOS CAD Y ARDUINO
+cad-step.zip contiene STEP facetados convertidos de los STL, en mm. Son
+solidos importables en CAD compatibles con STEP, pero triangulados y sin
+historial parametrico, superficies analiticas originales ni cotas editables.
+No son archivos nativos de Creo. Los 21 archivos se reimportan y comparan
+en volumen con sus STL; la apertura en una version concreta de Creo no se
+ha comprobado. El codigo parametrico original esta en generar.py.
+Para regenerar STEP, instalar cadquery-ocp y las dependencias de requirements.txt
+y ejecutar python exportar_step.py despues de generar.py.
+
+arduino-diagnostico.zip contiene un sketch de Arduino IDE para NodeMCU
+ESP8266. Solo lee valores brutos del HX711 y muestra diagnostico; no controla
+servos ni mide fuerza calibrada. Los botones estan desactivados hasta
+identificar su circuito. Consultar arduino/LEEME.txt antes de conectarlo.
+
+El adaptador impreso es exclusivamente una prueba de diametro en seco, no
+una superficie apta para contacto alimentario. Su conexion a la cremallera
+tiene dos tornillos transversales con acceso desde el frente a traves de la
+caja de servos; las tuercas entran por las ranuras posteriores antes del
+montaje. Se verificaron geometricamente el paso de la herramienta y la
+insercion de las tuercas, no el montaje fisico ni la resistencia. Falta
+disenar y validar la union a una cara de acero inoxidable apta para alimentos:
+NO usar la cara impresa para compactar cafe. No forzar el adaptador dentro
+de la canasta: medir el diametro interior real y la concentricidad.
+
+La plataforma queda enrasada con la base y separada de ella por una holgura
+nominal de 2 mm por lado. No debe rozar el marco, pues eso desviaria la carga
+de las celdas. Cuatro guias impresas reemplazan las varillas metalicas; su
+rigidez, desgaste, resistencia, tolerancias, estabilidad con dos puntos de
+apoyo y friccion requieren pruebas. Los apoyos definitivos de las celdas
+y el espacio libre para su deformacion dependen de sus medidas reales.
+
+Montaje conceptual: cuatro columnas en las esquinas de la base; puente sobre
+las columnas; soporte de servos debajo del puente; plataforma encima de las
+dos celdas; aro encima de la plataforma; cremallera vertical en la abertura
+central. Una pared posterior separada contiene un canal para los cables.
+La caja de servos queda delante de esa pared; la caja superior aloja la
+electronica y presenta la pantalla al frente. Hay pasos orientativos desde
+las celdas y servos hacia el canal posterior y la caja superior, y una salida
+para alimentacion. Se comprobaron trayectorias geometricas simplificadas; el
+paso de conectores, radio de curvatura, aislamiento y montaje real requieren
+pruebas. Las piezas no incluyen una union validada entre cremallera,
+adaptador, pinones y servos. Las fijaciones, la ventilacion, la fuente y el
+control electrico requieren diseno y pruebas.
+
+Los engranes helicoidales pueden funcionar con menos ruido, pero no aumentan
+el torque por si mismos y generan fuerzas axiales. Los 608ZZ admiten cargas
+axiales limitadas; la placa solo representa su alojamiento. La retencion
+axial en ambos sentidos, los ejes, el acoplamiento al brazo metalico de cada
+servo y la capacidad resistente NO estan resueltos ni validados. Los ejes
+impresos son solo geometria de prueba: no accionar ni aplicarles carga.
+
+El angulo de 270 grados y un pinon de diametro primitivo 30 mm dan un
+recorrido teorico de 70,7 mm. Esto no demuestra que la transmision funcione
+ni que alcance 20 kgf. El par nominal de un servo es de bloqueo: no debe
+tratarse como fuerza de trabajo continua. Hace falta verificar carga real,
+alimentacion, calentamiento, deformacion, lectura y corte de seguridad.
+No depender exclusivamente del HX711 o del firmware para limitar la fuerza:
+la version funcional requiere tambien una parada de emergencia independiente
+y protecciones mecanicas contra atrapamientos y sobrecarga.
+
+Para regenerar los STL con Python 3.11:
+  python -m pip install -r requirements.txt
+  python generar.py

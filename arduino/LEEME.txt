@@ -1,0 +1,34 @@
+TAMPER: DIAGNOSTICO PARA ARDUINO IDE
+
+Este programa es exclusivamente de diagnostico. NO mueve los servos, no
+controla fuerza, no realiza compactacion y no implementa una parada de
+emergencia. Mantener desconectada la alimentacion de los servos.
+
+1. Abrir tamper_diagnostico/tamper_diagnostico.ino en Arduino IDE.
+2. Instalar el core ESP8266 y seleccionar NodeMCU 1.0 (ESP-12E Module).
+3. En el gestor de bibliotecas instalar U8g2 y HX711 de Bogdan Necula.
+4. Verificar el circuito y ejecutar Compilar. No conectar ni energizar
+   componentes hasta identificar su tension, terminales y alimentacion.
+5. Monitor serie a 115200 baudios. Se muestran valores brutos del HX711,
+   no kg ni fuerza. La letra t fija una referencia de una muestra; r la
+   borra. Esto no sustituye la calibracion con cargas conocidas.
+
+Asignaciones propuestas: OLED SDA D2, SCL D1; HX711 DT D6 y SCK D5.
+La OLED usa 0x3C. El codigo arranca configurado para SH1106 de 128x64;
+si el controlador es SSD1315 y es compatible con los comandos SSD1306,
+cambiar PANTALLA_SH1106 a 0 y comprobar el resultado. Una direccion o
+controlador distintos requieren adaptar y verificar la configuracion.
+
+La lectura de botones esta DESACTIVADA por defecto. Solo si se comprueba
+que K1-K4 son contactos pasivos a GND conectados a P0-P3 de un PCF8574
+alimentado a 3,3 V, ajustar su direccion PCF_I2C y cambiar
+BOTONES_PCF_CONFIRMADOS a 1. K1 fija referencia y K2 la borra; K3 y K4
+quedan reservados. No activar si el circuito de botones no esta identificado.
+Los modulos, las resistencias pull-up y salidas deben ser compatibles con
+logica de 3,3 V; no conectar 5 V a pines del ESP8266.
+
+Dos celdas de tres hilos requieren identificar sus terminales, confirmar
+que pueden formar un puente compatible y verificar el cableado del HX711.
+Nunca unir cables por color. Este programa no detecta un puente mal armado.
+La ausencia de lecturas aparece en el monitor serie y en la pantalla si
+esta responde. La conexion I2C por si sola no confirma el tipo de pantalla.

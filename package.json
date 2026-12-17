@@ -1,0 +1,14 @@
+{
+  "name": "tamper-cafe-3d",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "esbuild visor-fuente.js --bundle --minify --format=iife --loader:.glb=dataurl --outfile=visor.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
